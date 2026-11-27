@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.ilzu.studyloggingsystem.mapper.StudyLogMapper">
+
+    <resultMap id="logRM" type="com.ilzu.studyloggingsystem.baen.DBStudyLog">
+        <id column="log_id" property="logId"/>
+        <result column="user_id" property="userId"/>
+        <result column="date" property="date"/>
+        <result column="logging" property="logging"/>
+    </resultMap>
+    <insert id="insertStudyLog" useGeneratedKeys="true" keyProperty="logId">
+        INSERT INTO study_log (user_id, date, logging)
+        VALUES (#{userId}, #{date}, #{logging})
+    </insert>
+    <update id="updateStudyLog">
+        UPDATE study_log
+        <set>
+            <if test="userId != null">
+            user_id = #{userId},
+            </if>
+            <if test="date != null">
+            date = #{date},
+            </if>
+            <if test="logging != null">
+            logging = #{logging}
+        </if>
+        </set>
+        WHERE log_id = #{logId}
+    </update>
+    <update id="resetDate">
+        UPDATE study_log
+        SET date = #{date}
+        WHERE log_id = #{logId}
+    </update>
+    <update id="resetLogging">
+        UPDATE study_log
+        SET logging = #{logging}
+        WHERE log_id = #{logId}
+    </update>
+    <update id="resetLoggingAndDate">
+        UPDATE study_log
+        SET date = #{date}, logging = #{logging}
+        WHERE log_id = #{logId}
+    </update>
+    <delete id="deleteStudyLogById">
+        DELETE FROM study_log
+        where
+            log_id = #{id}
+    </delete>
+
+    <select id="getStudyLogsByUserId" resultMap="logRM">
+        select * from study_log
+                 <where>
+                     user_id = #{userId}
+                 </where>
+    </select>
+    <select id="getStudyLogById" resultMap="logRM">
+        select * from study_log
+        where log_id = #{id}
+    </select>
+</mapper>
