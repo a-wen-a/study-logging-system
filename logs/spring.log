@@ -1,0 +1,56 @@
+2026-11-27T14:27:48.917+08:00  INFO 14836 --- [study-logging-system] [main] c.i.s.StudyLoggingSystemApplication      : Starting StudyLoggingSystemApplication using Java 25.0.4.1 with PID 14836 (F:\Programing_Java\study-logging-system\target\classes started by wen in F:\Programing_Java\study-logging-system)
+2026-11-27T14:27:48.920+08:00  INFO 14836 --- [study-logging-system] [main] c.i.s.StudyLoggingSystemApplication      : No active profile set, falling back to 1 default profile: "default"
+2026-11-27T14:27:49.819+08:00  INFO 14836 --- [study-logging-system] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-11-27T14:27:49.830+08:00  INFO 14836 --- [study-logging-system] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-27T14:27:49.831+08:00  INFO 14836 --- [study-logging-system] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-27T14:27:49.864+08:00  INFO 14836 --- [study-logging-system] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 914 ms
+2026-11-27T14:27:50.129+08:00  INFO 14836 --- [study-logging-system] [main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-11-27T14:27:50.307+08:00  INFO 14836 --- [study-logging-system] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-11-27T14:27:50.311+08:00  INFO 14836 --- [study-logging-system] [main] c.i.s.StudyLoggingSystemApplication      : Started StudyLoggingSystemApplication in 1.732 seconds (process running for 2.269)
+2026-11-27T14:27:55.767+08:00  INFO 14836 --- [study-logging-system] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-27T14:27:55.767+08:00  INFO 14836 --- [study-logging-system] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-27T14:27:55.767+08:00  INFO 14836 --- [study-logging-system] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-11-27T14:27:55.801+08:00  INFO 14836 --- [study-logging-system] [http-nio-8080-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-27T14:31:33.996+08:00  INFO 14836 --- [study-logging-system] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-27T14:31:34.001+08:00  INFO 14836 --- [study-logging-system] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-27T14:31:37.322+08:00  INFO 4332 --- [study-logging-system] [main] c.i.s.StudyLoggingSystemApplication      : Starting StudyLoggingSystemApplication using Java 25.0.4.1 with PID 4332 (F:\Programing_Java\study-logging-system\target\classes started by wen in F:\Programing_Java\study-logging-system)
+2026-11-27T14:31:37.323+08:00  INFO 4332 --- [study-logging-system] [main] c.i.s.StudyLoggingSystemApplication      : No active profile set, falling back to 1 default profile: "default"
+2026-11-27T14:31:37.905+08:00  INFO 4332 --- [study-logging-system] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-11-27T14:31:37.915+08:00  INFO 4332 --- [study-logging-system] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-27T14:31:37.915+08:00  INFO 4332 --- [study-logging-system] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-27T14:31:37.943+08:00  INFO 4332 --- [study-logging-system] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 595 ms
+2026-11-27T14:31:38.150+08:00  INFO 4332 --- [study-logging-system] [main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-11-27T14:31:38.334+08:00  INFO 4332 --- [study-logging-system] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-11-27T14:31:38.337+08:00  INFO 4332 --- [study-logging-system] [main] c.i.s.StudyLoggingSystemApplication      : Started StudyLoggingSystemApplication in 1.273 seconds (process running for 1.632)
+2026-11-27T14:32:45.875+08:00  INFO 4332 --- [study-logging-system] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-27T14:32:45.883+08:00  INFO 4332 --- [study-logging-system] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-27T14:32:47.252+08:00  INFO 20120 --- [study-logging-system] [main] c.i.s.StudyLoggingSystemApplication      : Starting StudyLoggingSystemApplication using Java 25.0.4.1 with PID 20120 (F:\Programing_Java\study-logging-system\target\classes started by wen in F:\Programing_Java\study-logging-system)
+2026-11-27T14:32:47.254+08:00  INFO 20120 --- [study-logging-system] [main] c.i.s.StudyLoggingSystemApplication      : No active profile set, falling back to 1 default profile: "default"
+2026-11-27T14:32:47.766+08:00  INFO 20120 --- [study-logging-system] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-11-27T14:32:47.775+08:00  INFO 20120 --- [study-logging-system] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-27T14:32:47.775+08:00  INFO 20120 --- [study-logging-system] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-27T14:32:47.798+08:00  INFO 20120 --- [study-logging-system] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 520 ms
+2026-11-27T14:32:47.977+08:00  INFO 20120 --- [study-logging-system] [main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-11-27T14:32:48.157+08:00  INFO 20120 --- [study-logging-system] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-11-27T14:32:48.161+08:00  INFO 20120 --- [study-logging-system] [main] c.i.s.StudyLoggingSystemApplication      : Started StudyLoggingSystemApplication in 1.135 seconds (process running for 1.441)
+2026-11-27T14:32:50.855+08:00  INFO 20120 --- [study-logging-system] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-27T14:32:50.859+08:00  INFO 20120 --- [study-logging-system] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-27T14:33:10.760+08:00  INFO 7040 --- [study-logging-system] [main] c.i.s.StudyLoggingSystemApplication      : Starting StudyLoggingSystemApplication using Java 25.0.4.1 with PID 7040 (F:\Programing_Java\study-logging-system\target\classes started by wen in F:\Programing_Java\study-logging-system)
+2026-11-27T14:33:10.762+08:00  INFO 7040 --- [study-logging-system] [main] c.i.s.StudyLoggingSystemApplication      : No active profile set, falling back to 1 default profile: "default"
+2026-11-27T14:33:11.404+08:00  INFO 7040 --- [study-logging-system] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-11-27T14:33:11.412+08:00  INFO 7040 --- [study-logging-system] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-27T14:33:11.412+08:00  INFO 7040 --- [study-logging-system] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-27T14:33:11.437+08:00  INFO 7040 --- [study-logging-system] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 649 ms
+2026-11-27T14:33:11.612+08:00  INFO 7040 --- [study-logging-system] [main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-11-27T14:33:11.781+08:00  INFO 7040 --- [study-logging-system] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-11-27T14:33:11.785+08:00  INFO 7040 --- [study-logging-system] [main] c.i.s.StudyLoggingSystemApplication      : Started StudyLoggingSystemApplication in 1.342 seconds (process running for 1.773)
+2026-11-27T14:33:14.331+08:00  INFO 7040 --- [study-logging-system] [http-nio-8080-exec-7] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-27T14:33:14.332+08:00  INFO 7040 --- [study-logging-system] [http-nio-8080-exec-7] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-27T14:33:14.332+08:00  INFO 7040 --- [study-logging-system] [http-nio-8080-exec-7] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-11-27T14:33:14.364+08:00  INFO 7040 --- [study-logging-system] [http-nio-8080-exec-7] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-27T14:33:14.675+08:00  INFO 7040 --- [study-logging-system] [http-nio-8080-exec-7] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@5e5f9169
+2026-11-27T14:33:14.676+08:00  INFO 7040 --- [study-logging-system] [http-nio-8080-exec-7] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-27T14:33:23.167+08:00  INFO 7040 --- [study-logging-system] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-27T14:33:23.174+08:00  INFO 7040 --- [study-logging-system] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-27T14:33:23.176+08:00  INFO 7040 --- [study-logging-system] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-27T14:33:23.180+08:00  INFO 7040 --- [study-logging-system] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
