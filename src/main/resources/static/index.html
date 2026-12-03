@@ -1,274 +1,91 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>学习日志系统 · 前端</title>
-    <style>
-        :root{
-            --bg:#f4f6fb; --card:#ffffff; --line:#e3e8f0; --text:#1f2937; --muted:#6b7280;
-            --brand:#4f46e5; --brand-h:#4338ca; --ok:#16a34a; --err:#dc2626; --radius:12px;
-        }
-        *{box-sizing:border-box}
-        body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-            background:var(--bg);color:var(--text);line-height:1.6}
-        .wrap{max-width:1080px;margin:0 auto;padding:24px 16px 80px}
-        h1{font-size:22px;margin:0 0 4px}
-        .sub{color:var(--muted);font-size:13px;margin-bottom:20px}
-        .config{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-            padding:14px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
-        .config label{font-size:13px;color:var(--muted);white-space:nowrap}
-        .config input{flex:1;min-width:260px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px}
-        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
-        .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-        .card h2{font-size:15px;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-        .field{margin-bottom:10px}
-        .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
-        input,textarea,select{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px}
-        textarea{resize:vertical;min-height:64px}
-        .row{display:flex;gap:8px;flex-wrap:wrap}
-        button{cursor:pointer;border:none;border-radius:8px;padding:9px 14px;font-size:14px;background:var(--brand);
-            color:#fff;transition:background .15s}
-        button:hover{background:var(--brand-h)}
-        button.ghost{background:#eef2ff;color:var(--brand)}
-        button.danger{background:var(--err)}
-        button.ok{background:var(--ok)}
-        table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
-        th,td{padding:8px;border:1px solid var(--line);text-align:left}
-        th{background:#f8fafc}
-        .muted{color:var(--muted)}
-        .result{margin-top:20px;background:#0f172a;color:#e2e8f0;border-radius:var(--radius);padding:16px}
-        .result .bar{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
-        .result .status{font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px}
-        .status.ok{background:var(--ok);color:#fff}
-        .status.err{background:var(--err);color:#fff}
-        pre{white-space:pre-wrap;word-break:break-all;font-size:12.5px;margin:0;max-height:360px;overflow:auto}
-        .hint{font-size:12px;color:var(--muted);margin-top:6px}
-        .badge{display:inline-block;font-size:11px;background:#eef2ff;color:var(--brand);
-            border-radius:6px;padding:1px 7px;margin-left:6px}
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的学习日志 · 学习日志系统</title>
+  <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-<div class="wrap">
-    <h1>📚 学习日志系统 <span class="badge">前端测试页</span></h1>
-    <div class="sub">对应后端接口：register / login / resetPassword / user / studyLog</div>
+  <div class="toast-wrap" id="toastWrap"></div>
 
-    <div class="config">
-        <label>后端地址</label>
-        <input id="baseUrl" value="http://localhost:8080" placeholder="http://localhost:8080">
-        <button id="btnPing" class="ghost">测试连通</button>
-    </div>
+  <div class="app">
+    <!-- 顶栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-mini">📚</div>
+        <div class="title">学习日志系统<small>记录 · 回顾 · 成长</small></div>
+      </div>
+      <div class="user-box">
+        <span class="chip" id="userChip">
+          <span class="dot"></span>
+          <span id="userName">加载中…</span>
+        </span>
+        <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">退出登录</button>
+      </div>
+    </header>
 
     <div class="grid">
-        <!-- 用户 -->
-        <div class="card">
-            <h2>1. 注册</h2>
-            <div class="field"><label>用户名</label><input id="regUser"></div>
-            <div class="field"><label>密码</label><input id="regPwd" type="password"></div>
-            <button onclick="doRegister()">注册</button>
-            <div class="hint">接口：POST /register?username=&amp;password=</div>
+      <!-- 新增日志 -->
+      <section class="card">
+        <h2><span class="ico">✏️</span>新增学习日志</h2>
+        <div id="addAlert" class="alert alert-error"></div>
+        <div class="field">
+          <label for="addDate">学习日期</label>
+          <input id="addDate" type="date">
         </div>
+        <div class="field">
+          <label for="addLog">学习内容</label>
+          <textarea id="addLog" placeholder="今天学了什么？"></textarea>
+        </div>
+        <button class="btn btn-ok btn-block" id="addBtn" type="button">添加日志</button>
+        <p class="hint">提交成功后会自动刷新下方列表</p>
+      </section>
 
-        <div class="card">
-            <h2>2. 登录</h2>
-            <div class="field"><label>用户名</label><input id="loginUser"></div>
-            <div class="field"><label>密码</label><input id="loginPwd" type="password"></div>
-            <button onclick="doLogin()">登录</button>
-            <div class="hint">接口：POST /login?username=&amp;password=</div>
+      <!-- 修改密码 -->
+      <section class="card">
+        <h2><span class="ico">🔑</span>修改密码</h2>
+        <div id="pwdAlert" class="alert alert-error"></div>
+        <div class="field">
+          <label for="newPwd">新密码</label>
+          <input id="newPwd" type="password" autocomplete="new-password" placeholder="至少 6 位">
         </div>
-
-        <div class="card">
-            <h2>3. 重置密码</h2>
-            <div class="field"><label>用户 ID</label><input id="rpId" type="number"></div>
-            <div class="field"><label>用户名（校验要求非空，实际不修改）</label><input id="rpUser"></div>
-            <div class="field"><label>新密码</label><input id="rpPwd" type="password"></div>
-            <button onclick="doResetPwd()">重置</button>
-            <div class="hint">接口：POST /resetPassword（JSON body）</div>
+        <div class="field">
+          <label for="confirmPwd">确认新密码</label>
+          <input id="confirmPwd" type="password" autocomplete="new-password" placeholder="请再次输入新密码">
         </div>
-
-        <div class="card">
-            <h2>4. 查询用户</h2>
-            <div class="field"><label>用户 ID</label><input id="getUserId" type="number"></div>
-            <button onclick="doGetUser()">查询</button>
-            <div class="hint">接口：GET /user/{id}</div>
-        </div>
-
-        <!-- 学习日志 -->
-        <div class="card">
-            <h2>5. 查询某用户的日志</h2>
-            <div class="field"><label>用户 ID</label><input id="listUserId" type="number"></div>
-            <button onclick="doListLogs()">查询日志列表</button>
-            <div id="logTable"></div>
-            <div class="hint">接口：GET /studyLog/{userid}</div>
-        </div>
-
-        <div class="card">
-            <h2>6. 新增日志</h2>
-            <div class="field"><label>用户 ID</label><input id="addUserId" type="number"></div>
-            <div class="field"><label>日期</label><input id="addDate" type="date"></div>
-            <div class="field"><label>学习内容</label><textarea id="addLog"></textarea></div>
-            <button class="ok" onclick="doAddLog()">新增</button>
-            <div class="hint">接口：POST /studyLog（JSON body：{userId, studyLog, studyTime}）</div>
-        </div>
-
-        <div class="card">
-            <h2>7. 编辑 / 删除日志</h2>
-            <div class="field"><label>日志 ID（logId）</label><input id="editId" type="number"></div>
-            <div class="field"><label>日期</label><input id="editDate" type="date"></div>
-            <div class="field"><label>学习内容</label><textarea id="editLog"></textarea></div>
-            <div class="row">
-                <button class="danger" onclick="doDelLog()">删除</button>
-                <button onclick="doUpdateLog()">改内容</button>
-                <button onclick="doUpdateDate()">改日期</button>
-                <button class="ok" onclick="doUpdateBoth()">改内容+日期</button>
-            </div>
-            <div class="hint">删除 DELETE /studyLog/{id}；改内容 PUT /studyLog/Log；改日期 PUT /studyLog/Date；改两者 PUT /studyLog/LoggingAndDate</div>
-        </div>
+        <button class="btn btn-block" id="pwdBtn" type="button">修改密码</button>
+      </section>
     </div>
 
-    <div class="result">
-        <div class="bar">
-            <span class="muted">响应结果</span>
-            <span id="resStatus" class="status">—</span>
-        </div>
-        <pre id="resBody">（还没有请求，先点一个按钮试试）</pre>
-    </div>
-</div>
+    <!-- 日志列表 -->
+    <section class="card" style="margin-top:16px">
+      <h2><span class="ico">📖</span>我的学习日志 <span class="muted" id="logCount"></span></h2>
+      <div id="logList" class="log-list">
+        <div class="empty">正在加载…</div>
+      </div>
+    </section>
 
-<script>
-    const $ = id => document.getElementById(id);
-    const base = () => $('baseUrl').value.replace(/\/+$/, '');
+    <!-- 编辑区（点击列表里的“编辑”后出现） -->
+    <section class="card" id="editCard" style="margin-top:16px;display:none">
+      <h2><span class="ico">🛠️</span>编辑日志</h2>
+      <input type="hidden" id="editId">
+      <div class="field">
+        <label for="editDate">学习日期</label>
+        <input id="editDate" type="date">
+      </div>
+      <div class="field">
+        <label for="editLog">学习内容</label>
+        <textarea id="editLog"></textarea>
+      </div>
+      <div class="row">
+        <button class="btn btn-ok" id="saveEditBtn" type="button">保存修改</button>
+        <button class="btn btn-ghost" id="cancelEditBtn" type="button">取消</button>
+      </div>
+    </section>
+  </div>
 
-    function showResult(status, body){
-        const ok = status >= 200 && status < 300;
-        const badge = $('resStatus');
-        badge.textContent = ok ? 'HTTP ' + status : (status === 0 ? '无响应' : 'HTTP ' + status);
-        badge.className = 'status ' + (ok ? 'ok' : 'err');
-        $('resBody').textContent = typeof body === 'string' ? body : JSON.stringify(body, null, 2);
-    }
-
-    // 统一请求封装
-    async function req(path, { method = 'GET', query, body } = {}){
-        let url = base() + path;
-        if(query){
-            const qs = new URLSearchParams();
-            Object.entries(query).forEach(([k,v]) => { if(v !== '' && v != null) qs.append(k, v); });
-            const s = qs.toString();
-            if(s) url += (url.includes('?') ? '&' : '?') + s;
-        }
-        const opts = { method, headers: {} };
-        if(body !== undefined){
-            opts.headers['Content-Type'] = 'application/json';
-            opts.body = JSON.stringify(body);
-        }
-        try{
-            const res = await fetch(url, opts);
-            const text = await res.text();
-            let json; try{ json = JSON.parse(text); }catch{ json = text; }
-            showResult(res.status, json);
-            return json;
-        }catch(err){
-            showResult(0, { code:-1, message:'请求失败，多半是 CORS 被拦截：' + err.message, data:null });
-            return null;
-        }
-    }
-
-    // 从响应里判断业务是否成功（后端成功 code 为 200）
-    function ok(r){ return r && r.code === 200; }
-
-    async function doRegister(){
-        const username = $('regUser').value.trim(), password = $('regPwd').value;
-        if(!username || !password){ return showResult(0, {code:-1,message:'请填写用户名和密码',data:null}); }
-        await req('/register', { method:'POST', query:{ username, password } });
-    }
-
-    async function doLogin(){
-        const username = $('loginUser').value.trim(), password = $('loginPwd').value;
-        if(!username || !password){ return showResult(0, {code:-1,message:'请填写用户名和密码',data:null}); }
-        await req('/login', { method:'POST', query:{ username, password } });
-    }
-
-    async function doResetPwd(){
-        const userId = parseInt($('rpId').value, 10), username = $('rpUser').value.trim(), password = $('rpPwd').value;
-        if(isNaN(userId) || !username || !password){ return showResult(0, {code:-1,message:'请填写用户ID、用户名和新密码',data:null}); }
-        await req('/resetPassword', { method:'POST', body:{ userId, username, password } });
-    }
-
-    async function doGetUser(){
-        const id = parseInt($('getUserId').value, 10);
-        if(isNaN(id)){ return showResult(0, {code:-1,message:'请填写用户ID',data:null}); }
-        await req('/user/' + id, { method:'GET' });
-    }
-
-    async function doListLogs(){
-        const userId = parseInt($('listUserId').value, 10);
-        if(isNaN(userId)){ return showResult(0, {code:-1,message:'请填写用户ID',data:null}); }
-        const r = await req('/studyLog/' + userId, { method:'GET' });
-        renderTable(r);
-    }
-
-    function renderTable(r){
-        const box = $('logTable');
-        if(!r || !ok(r) || !Array.isArray(r.data)){
-            box.innerHTML = '';
-            return;
-        }
-        const rows = r.data.map(l => `
-      <tr>
-        <td>${l.logId}</td>
-        <td>${l.date}</td>
-        <td>${escapeHtml(l.logging || '')}</td>
-        <td>
-          <button class="ghost" onclick='fillEdit(${l.logId}, "${l.date}", ${JSON.stringify(l.logging || '').replace(/"/g,'&quot;')})'>编辑</button>
-        </td>
-      </tr>`).join('');
-        box.innerHTML = `<table><tr><th>logId</th><th>日期</th><th>内容</th><th></th></tr>${rows}</table>`;
-    }
-
-    function fillEdit(id, date, logging){
-        $('editId').value = id;
-        $('editDate').value = date;
-        $('editLog').value = logging;
-        window.scrollTo({ top: document.body.scrollHeight, behavior:'smooth' });
-    }
-
-    function escapeHtml(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-
-    async function doAddLog(){
-        const userId = parseInt($('addUserId').value, 10);
-        const studyTime = $('addDate').value, studyLog = $('addLog').value;
-        if(isNaN(userId) || !studyTime || !studyLog.trim()){ return showResult(0, {code:-1,message:'请填写用户ID、日期和内容',data:null}); }
-        await req('/studyLog', { method:'POST', body:{ id:0, userId, studyLog, studyTime } });
-    }
-
-    async function doDelLog(){
-        const id = parseInt($('editId').value, 10);
-        if(isNaN(id)){ return showResult(0, {code:-1,message:'请填写日志ID',data:null}); }
-        await req('/studyLog/' + id, { method:'DELETE' });
-    }
-
-    async function doUpdateLog(){
-        const id = parseInt($('editId').value, 10), studyLog = $('editLog').value;
-        if(isNaN(id)){ return showResult(0, {code:-1,message:'请填写日志ID',data:null}); }
-        await req('/studyLog/Log', { method:'PUT', body:{ id, studyLog } });
-    }
-
-    async function doUpdateDate(){
-        const id = parseInt($('editId').value, 10), studyTime = $('editDate').value;
-        if(isNaN(id)){ return showResult(0, {code:-1,message:'请填写日志ID',data:null}); }
-        await req('/studyLog/Date', { method:'PUT', body:{ id, studyTime } });
-    }
-
-    async function doUpdateBoth(){
-        const id = parseInt($('editId').value, 10), studyLog = $('editLog').value, studyTime = $('editDate').value;
-        if(isNaN(id)){ return showResult(0, {code:-1,message:'请填写日志ID',data:null}); }
-        await req('/studyLog/LoggingAndDate', { method:'PUT', body:{ id, studyLog, studyTime } });
-    }
-
-    $('btnPing').onclick = async () => {
-        // 用 /user/1 或任意 GET 测连通性；这里用一个不存在的 id 也能拿到统一 R 响应
-        await req('/user/0', { method:'GET' });
-    };
-</script>
+  <script src="js/api.js"></script>
+  <script src="js/index.js"></script>
 </body>
 </html>

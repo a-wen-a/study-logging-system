@@ -15,8 +15,8 @@ public class StudyLogController {
     @Autowired
     StudyLogService studyLogService;
 
-    @GetMapping("/studyLog/{userid}")
-    public R<List> getStudyLog(@PathVariable("userid") int userId) {
+    @GetMapping("/studyLog")
+    public R<List> getStudyLog(@RequestAttribute("userId") int userId) {
         return studyLogService.getStudyLogsByUserId(userId);
     }
 

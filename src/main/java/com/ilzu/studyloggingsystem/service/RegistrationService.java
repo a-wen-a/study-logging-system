@@ -6,10 +6,12 @@ import com.ilzu.studyloggingsystem.dto.UserDTO;
 import com.ilzu.studyloggingsystem.exception.BusinessException;
 import com.ilzu.studyloggingsystem.exception.BusinessExceptionEnum;
 import com.ilzu.studyloggingsystem.mapper.UserMapper;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+@Slf4j
 @Service
 public class RegistrationService {
 
@@ -22,6 +24,8 @@ public class RegistrationService {
     // 注册
     public R register(UserDTO userDTO) {
         // 密码加密
+        log.debug("注册开始");
+        log.debug("密码加密开始");
         String password = userDTO.getPassword();
         password = passwordEncoder.encode(password);
         userDTO.setPassword(password);
@@ -35,6 +39,7 @@ public class RegistrationService {
 
 
         userMapper.insertUser(registeredUser);
+        log.debug("注册成功");
         return R.ok("注册成功");
     }
 }

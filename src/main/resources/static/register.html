@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册 · 学习日志系统</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="logo">📚</div>
+      <h1>创建账号</h1>
+      <p class="sub">注册后即可开始记录你的学习日志</p>
+
+      <div id="alert" class="alert alert-error"></div>
+
+      <form id="registerForm" novalidate>
+        <div class="field">
+          <label for="username">用户名</label>
+          <input id="username" name="username" type="text" autocomplete="username" placeholder="请输入用户名">
+        </div>
+        <div class="field">
+          <label for="password">密码</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" placeholder="至少 6 位">
+        </div>
+        <div class="field">
+          <label for="confirm">确认密码</label>
+          <input id="confirm" name="confirm" type="password" autocomplete="new-password" placeholder="请再次输入密码">
+        </div>
+        <button id="submitBtn" class="btn btn-block" type="submit">注册</button>
+      </form>
+
+      <p class="auth-foot">已有账号？<a href="login.html">去登录</a></p>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

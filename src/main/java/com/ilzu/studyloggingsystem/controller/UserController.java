@@ -8,7 +8,10 @@ import com.ilzu.studyloggingsystem.service.RegistrationService;
 import com.ilzu.studyloggingsystem.vo.UserVO;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpRequest;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
 
 @RestController
 public class UserController {
@@ -30,12 +33,12 @@ public class UserController {
     }
 
     @PostMapping("/resetPassword")
-    public R resetPassword(@RequestBody @Valid UserDTO userDTO) {
+    public R resetPassword(@RequestBody UserDTO userDTO) {
         return logInService.resetPassword(userDTO);
     }
 
-    @GetMapping("/user/{id}")
-    public R<UserVO> getUser(@PathVariable("id") int id) {
+    @GetMapping("/user")
+    public R<UserVO> getUser(@RequestAttribute("userId") int id) {
         return logInService.getUser(id);
     }
 
